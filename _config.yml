@@ -1,0 +1,14 @@
+url: "https://ada-sy1124.github.io"
+baseurl: ""
+markdown: kramdown
+theme: null
+strict_front_matter: true
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - README.md
+  - SOURCE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

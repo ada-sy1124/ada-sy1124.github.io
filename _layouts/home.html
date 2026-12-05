@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta name="site-version" content="editable-markdown-20261205">
+  <title>{{ page.title | escape }} | Homepage</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-a.png?v=academic-3">
+  <link rel="icon" type="image/svg+xml" href="favicon-a.svg?v=academic-3">
+  <!-- Layout adapted from haoxuanli-pku.github.io; original template credits Weinan Zhang. See SOURCE.md. -->
+  <style>
+    html { font-size: 100%; color-scheme: only light; background: #ffffff; color: #111111; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ffffff; color: #111111; font-family: Georgia, "Times New Roman", "Songti SC", STSong, serif; font-size: 16px; line-height: 1.8; }
+    #content { width: min(820px, calc(100% - 64px)); margin: 64px auto 40px; }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    h1 { font-size: 32px; line-height: 1.4; }
+    h2 { font-size: 23px; line-height: 1.5; margin: 44px 0 18px; }
+    h3 { font-size: 17px; line-height: 1.6; margin: 28px 0 8px; }
+    h4 { font-size: 16px; margin: 20px 0 8px; }
+    h2 + h3 { margin-top: 0; }
+    p + p { margin-top: 12px; }
+    p, li, h1, h2, h3, a { overflow-wrap: anywhere; }
+    a, a:visited { color: #111111; text-decoration: underline; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid #111111; outline-offset: 5px; }
+    ::selection { background: #dddddd; color: #111111; }
+    img { max-width: 100%; height: auto; }
+    .profile { display: flex; align-items: center; gap: 36px; }
+    .portrait { flex: 0 0 124px; width: 124px; }
+    .portrait img { width: 124px; height: 156px; object-fit: cover; display: block; }
+    .identity { min-width: 0; }
+    .identity p { margin-top: 8px; }
+    .contacts { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; }
+    .prose { margin-top: 34px; }
+    .prose > :first-child { margin-top: 0; }
+    .prose ul, .prose ol { padding-left: 24px; margin: 12px 0; }
+    .prose li + li { margin-top: 4px; }
+    .prose li > ul, .prose li > ol { margin-top: 4px; }
+    .prose blockquote { margin: 20px 0; padding-left: 18px; border-left: 2px solid #dddddd; color: #444444; }
+    .prose hr { border: 0; border-top: 1px solid #dddddd; margin: 32px 0; }
+    .prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 20px 0; text-align: left; }
+    .prose th, .prose td { border-bottom: 1px solid #dddddd; padding: 8px 16px 8px 0; vertical-align: top; }
+    .prose pre { padding: 14px; background: #f5f5f5; overflow-x: auto; line-height: 1.6; }
+    .prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .875em; }
+    .prose :not(pre) > code { background: #f5f5f5; padding: 2px 4px; }
+    footer { margin-top: 58px; padding-top: 18px; border-top: 1px solid #e5e5e5; color: #555555; font-size: 13px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 12px; background: #ffffff; }
+    .skip-link:focus { top: 12px; }
+    @media (max-width: 600px) {
+      #content { width: calc(100% - 40px); margin-top: 34px; margin-bottom: 28px; }
+      .profile { gap: 24px; align-items: flex-start; }
+      .portrait { flex-basis: 84px; width: 84px; }
+      .portrait img { width: 84px; height: 108px; }
+      h1 { font-size: 28px; }
+      h2 { font-size: 21px; margin-top: 36px; margin-bottom: 15px; }
+      .contacts { gap: 4px 14px; }
+      .prose { margin-top: 28px; }
+      footer { margin-top: 42px; }
+    }
+    @media (max-width: 360px) {
+      .profile { gap: 16px; }
+      .portrait { flex-basis: 64px; width: 64px; }
+      .portrait img { width: 64px; height: 82px; }
+      h1 { font-size: 25px; }
+    }
+    @media print {
+      #content { width: 100%; margin: 0; }
+      .skip-link { display: none; }
+      h2 { margin-top: 24px; }
+      h2, h3 { break-after: avoid; }
+      img, pre, blockquote { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="content">
+    <header class="profile">
+      {% if page.photo and page.photo != '' %}
+      <figure class="portrait"><img src="{{ page.photo | escape }}" alt="{{ page.title | escape }}" width="124" height="156"></figure>
+      {% endif %}
+      <div class="identity">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.role and page.role != '' %}<p>{{ page.role | escape }}</p>{% endif %}
+        {% if page.affiliation and page.affiliation != '' %}<p>{{ page.affiliation | escape }}</p>{% endif %}
+        <p class="contacts">
+          {% if page.email and page.email != '' %}<a href="mailto:{{ page.email | escape }}">{{ page.email | escape }}</a>{% endif %}
+          {% for link in page.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}
+        </p>
+      </div>
+    </header>
+    <main class="prose" id="main" tabindex="-1">
+      {{ content }}
+    </main>
+    {% if page.footer and page.footer != '' %}<footer>{{ page.footer | escape }}</footer>{% endif %}
+  </div>
+</body>
+</html>
