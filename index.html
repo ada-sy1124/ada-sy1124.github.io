@@ -1,68 +1,178 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="个人简介、研究兴趣、教育经历与项目。">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="我的个人主页">
-    <meta property="og:description" content="个人简介、研究兴趣、教育经历与项目。">
-    <title>我的个人主页</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
-    <script src="profile.js" defer></script>
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#about">跳到个人介绍</a>
-    <main class="page">
-      <header class="profile-header">
-        <div class="identity">
-          <h1 data-field="name">你的名字</h1>
-          <p class="role" data-field="role">你的身份 · 学校或机构</p>
-          <div class="contact-line">
-            <span class="contact-note" id="contact-placeholder">邮箱待填写</span>
-            <nav class="contact-links" id="contact-links" aria-label="联系方式">
-              <a href="https://github.com/ada-sy1124" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </nav>
-          </div>
-        </div>
-        <figure class="portrait" id="portrait-container">
-          <div class="portrait-placeholder" id="portrait-placeholder"><span>照片</span><span class="optional-label">可选</span></div>
-          <img id="portrait-image" alt="个人照片" width="112" height="136" hidden>
-        </figure>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="个人简介、研究兴趣、教育经历与研究项目。">
+  <meta name="site-version" content="academic-rebuild-20261205">
+  <title>你的姓名 | 个人主页</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-a.png?v=academic-3">
+  <link rel="icon" type="image/svg+xml" href="favicon-a.svg?v=academic-3">
+  <!--
+    Structure adapted from haoxuanli-pku/haoxuanli-pku.github.io:
+    index.html and files/lhx.css. The original credits Weinan Zhang.
+    Personal content, sidebar, scripts and external styles have been removed.
+    See SOURCE.md for the source links.
+  -->
+  <style>
+    html {
+      font-size: 100%;
+      color-scheme: only light;
+      background: #ffffff;
+      color: #111111;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #111111;
+      font-family: Georgia, "Times New Roman", "Songti SC", STSong, serif;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    #content {
+      width: min(820px, calc(100% - 64px));
+      margin: 64px auto 40px;
+    }
+    #left { width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 30px; line-height: 1.45; font-weight: 700; }
+    h2 { font-size: 21px; line-height: 1.5; font-weight: 700; margin-bottom: 18px; }
+    h3 { font-size: 16px; line-height: 1.85; font-weight: 700; }
+    p + p { margin-top: 12px; }
+    a, a:visited { color: #111111; text-decoration: underline; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid #111111; outline-offset: 5px; }
+    ::selection { background: #dddddd; color: #111111; }
+    table { width: 100%; border-collapse: collapse; text-align: left; background: #ffffff; }
+    td { padding: 0; vertical-align: top; }
+    .profile-table td { vertical-align: middle; }
+    .photo-cell { width: 160px; padding-right: 36px; }
+    .photo-placeholder {
+      width: 124px;
+      height: 156px;
+      display: grid;
+      place-content: center;
+      border: 1px solid #dddddd;
+      color: #666666;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 14px;
+    }
+    .photo { display: block; width: 124px; height: 156px; object-fit: cover; }
+    .identity p { margin-top: 8px; }
+    .contacts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+    .muted { color: #555555; }
+    #intro { margin-top: 34px; }
+    section { margin-top: 42px; }
+    .research-interests { margin: 0; padding-left: 22px; }
+    .research-interests li + li { margin-top: 4px; }
+    .experience-entry + .experience-entry, .publication + .publication { margin-top: 24px; }
+    .experience-heading { display: flex; justify-content: space-between; gap: 8px 24px; align-items: baseline; }
+    .period { color: #555555; font-size: 14px; flex-shrink: 0; }
+    .publication p { margin-top: 4px; }
+    .publication-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    footer { margin-top: 58px; padding-top: 18px; border-top: 1px solid #e5e5e5; color: #555555; font-size: 13px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 12px; background: #ffffff; }
+    .skip-link:focus { top: 12px; }
+    h1, p, h3, a, li { overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      #content { width: calc(100% - 40px); margin-top: 34px; margin-bottom: 28px; }
+      .photo-cell { width: 108px; padding-right: 24px; }
+      .photo-placeholder, .photo { width: 84px; height: 108px; }
+      h1 { font-size: 27px; }
+      h2 { font-size: 20px; margin-bottom: 15px; }
+      .contacts { gap: 4px 14px; }
+      #intro { margin-top: 28px; }
+      section { margin-top: 34px; }
+      .experience-heading { flex-direction: column; gap: 0; }
+      footer { margin-top: 42px; }
+    }
+    @media (max-width: 360px) {
+      .photo-cell { width: 84px; padding-right: 16px; }
+      .photo-placeholder, .photo { width: 68px; height: 90px; }
+    }
+    @media print {
+      #content { width: 100%; margin: 0; }
+      .skip-link, .photo-placeholder { display: none; }
+      section { margin-top: 24px; }
+      h2 { break-after: avoid; }
+      .experience-entry, .publication { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#intro">跳到个人介绍</a>
+  <main id="content">
+    <div id="left">
+      <!-- 填写姓名、身份、单位和联系方式；不需要照片时可删除 photo-cell。 -->
+      <header id="profile">
+        <table class="profile-table" role="presentation">
+          <tbody>
+            <tr>
+              <td class="photo-cell">
+                <div class="photo-placeholder">照片</div>
+                <!-- 有照片后，将上面一行替换为：<img class="photo" src="photo.jpg" alt="你的姓名"> -->
+              </td>
+              <td class="identity">
+                <h1>你的姓名</h1>
+                <p>你的身份 / 专业</p>
+                <p>学校或工作单位</p>
+                <p class="contacts">
+                  <span class="muted">邮箱待填写</span>
+                  <a href="https://github.com/ada-sy1124" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </header>
 
-      <section class="introduction" id="about" aria-label="个人介绍" tabindex="-1">
-        <p data-field="intro">在这里写两三句话，介绍你的学习或工作背景，以及目前关注的问题。</p>
-        <div id="about-paragraphs"></div>
+      <div id="intro" tabindex="-1">
+        <p>在这里填写简短的个人介绍，包括你的背景、目前的工作，以及关注的方向。</p>
+      </div>
+
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">研究兴趣</h2>
+        <p>研究方向一、研究方向二、研究方向三。</p>
       </section>
 
-      <section class="content-section" id="interests-section" aria-labelledby="interests-heading">
-        <h2 id="interests-heading">研究兴趣</h2>
-        <p id="interests">研究方向一、研究方向二、研究方向三。</p>
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">教育与经历</h2>
+        <article class="experience-entry">
+          <div class="experience-heading">
+            <h3>学校 / 机构名称</h3>
+            <span class="period">20XX — 至今</span>
+          </div>
+          <p>学位 / 专业 / 职位</p>
+        </article>
+        <article class="experience-entry">
+          <div class="experience-heading">
+            <h3>学校 / 机构名称</h3>
+            <span class="period">20XX — 20XX</span>
+          </div>
+          <p>学位 / 专业 / 职位</p>
+        </article>
       </section>
 
-      <section class="content-section" id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">教育与经历</h2>
-        <div class="entry-list" id="experience-list">
-          <article class="entry"><div class="entry-heading"><h3>学校或机构名称</h3><p class="period">20XX — 至今</p></div><p class="entry-detail">学位 / 专业 / 职位</p></article>
-          <article class="entry"><div class="entry-heading"><h3>学校或机构名称</h3><p class="period">20XX — 20XX</p></div><p class="entry-detail">学位 / 专业 / 职位</p></article>
-        </div>
+      <section id="papers" aria-labelledby="papers-heading">
+        <h2 id="papers-heading">论文与项目</h2>
+        <article class="publication">
+          <h3>论文或项目名称</h3>
+          <p>在这里简要介绍问题、方法或你的贡献。</p>
+          <!-- 有真实链接后可添加：<p class="publication-links"><a href="真实论文地址">论文</a><a href="真实代码地址">代码</a></p> -->
+        </article>
+        <article class="publication">
+          <h3>另一篇论文或项目</h3>
+          <p>在这里填写简短说明，或作者与发表信息。</p>
+        </article>
       </section>
 
-      <section class="content-section" id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">研究与项目</h2>
-        <div class="entry-list" id="project-list">
-          <article class="entry"><h3>论文或项目名称</h3><p class="entry-description">用一两句话说明研究的问题、你的工作或主要成果。</p></article>
-          <article class="entry"><h3>另一项研究或项目</h3><p class="entry-description">填写简短介绍，也可以附上论文、代码或项目链接。</p></article>
-        </div>
-      </section>
-
-      <footer class="site-footer"><p>© <span id="year">2026</span> <span data-field="name">你的名字</span></p></footer>
-    </main>
-    <noscript><p class="noscript-note">当前展示基础模板；启用 JavaScript 后可读取更新的个人资料。</p></noscript>
-  </body>
+      <footer>你的姓名 · 个人主页</footer>
+    </div>
+  </main>
+</body>
 </html>
