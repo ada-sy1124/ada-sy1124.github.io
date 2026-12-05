@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f8f9fc">
-    <meta name="description" content="一个关于我、我的经历与作品的个人空间。">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="个人简介、研究兴趣、教育经历与项目。">
     <meta property="og:type" content="website">
     <meta property="og:title" content="我的个人主页">
-    <meta property="og:description" content="一个关于我、我的经历与作品的个人空间。">
+    <meta property="og:description" content="个人简介、研究兴趣、教育经历与项目。">
     <title>我的个人主页</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -16,119 +16,53 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#home" aria-label="返回首页">
-          <svg class="brand-symbol" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M6.8 25.2 25.2 6.8" stroke="currentColor" stroke-width="4"/></svg>
-          <span data-field="brand">我的个人主页</span><span class="brand-period">.</span>
-        </a>
-        <div class="header-controls">
-          <nav class="site-nav" id="site-nav" aria-label="主导航">
-            <a href="#about">关于我</a>
-            <a href="#experience">经历</a>
-            <a href="#projects">作品</a>
-            <a href="#contact">联系</a>
-          </nav>
-          <button class="icon-button theme-toggle" type="button" aria-label="切换为深色主题" title="切换主题" hidden>
-            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.3 14.3A8.7 8.7 0 0 1 9.7 3.7 8.7 8.7 0 1 0 20.3 14.3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </button>
-          <button class="icon-button menu-toggle" type="button" aria-label="打开导航菜单" aria-controls="site-nav" aria-expanded="false" hidden>
-            <span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero container" id="home" aria-labelledby="hero-heading">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="small-spark" aria-hidden="true">✳</span> HELLO, WORLD. 这是我的小小世界</p>
-          <h1 id="hero-heading">你好，<br>我是 <span class="name-highlight" data-field="name">你的名字</span><span class="accent-period">.</span></h1>
-          <p class="hero-role" data-field="role">你的身份 / 研究方向 / 热爱之事</p>
-          <p class="hero-description" data-field="intro">在这里写下一段简短的自我介绍。让初次见面的人，认识你的方向、热爱，以及正在做的事。</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">看看我的作品</a>
-            <a class="button button-secondary" href="#about">更多关于我</a>
+    <a class="skip-link" href="#about">跳到个人介绍</a>
+    <main class="page">
+      <header class="profile-header">
+        <div class="identity">
+          <h1 data-field="name">你的名字</h1>
+          <p class="role" data-field="role">你的身份 · 学校或机构</p>
+          <div class="contact-line">
+            <span class="contact-note" id="contact-placeholder">邮箱待填写</span>
+            <nav class="contact-links" id="contact-links" aria-label="联系方式">
+              <a href="https://github.com/ada-sy1124" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
           </div>
-          <p class="hero-footnote"><span class="tiny-line" aria-hidden="true"></span><span data-field="tagline">保持好奇，慢慢生长。</span></p>
         </div>
-        <figure class="hero-art" aria-label="个人头像或照片预留位置">
-          <div class="art-grid" aria-hidden="true"></div>
-          <div class="orbit orbit-one" aria-hidden="true"></div>
-          <div class="orbit orbit-two" aria-hidden="true"></div>
-          <span class="art-label" aria-hidden="true">A LITTLE BIT OF ME</span>
-          <div class="portrait-card">
-            <div class="portrait-placeholder" id="portrait-placeholder">
-              <svg class="portrait-flower" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-                <g fill="currentColor"><ellipse cx="120" cy="72" rx="31" ry="60"/><ellipse cx="120" cy="72" rx="31" ry="60" transform="rotate(45 120 120)"/><ellipse cx="120" cy="72" rx="31" ry="60" transform="rotate(90 120 120)"/><ellipse cx="120" cy="72" rx="31" ry="60" transform="rotate(135 120 120)"/><ellipse cx="120" cy="72" rx="31" ry="60" transform="rotate(180 120 120)"/><ellipse cx="120" cy="72" rx="31" ry="60" transform="rotate(225 120 120)"/><ellipse cx="120" cy="72" rx="31" ry="60" transform="rotate(270 120 120)"/><ellipse cx="120" cy="72" rx="31" ry="60" transform="rotate(315 120 120)"/></g>
-                <circle cx="120" cy="120" r="47" fill="#edf3ce"/><path d="M101 111v8m38-8v8" stroke="#353d32" stroke-width="7" stroke-linecap="round"/><path d="M102 136c9 10 27 10 36 0" stroke="#353d32" stroke-width="5" stroke-linecap="round"/>
-              </svg>
-              <span>留一张喜欢的照片</span>
-            </div>
-            <img class="portrait-image" id="portrait-image" alt="个人照片" width="420" height="480" hidden>
-            <figcaption class="portrait-caption"><span data-field="name">你的名字</span><span class="caption-spark" aria-hidden="true">✳</span></figcaption>
-          </div>
-          <div class="art-sticker" aria-hidden="true">nice to<br><em>meet you!</em></div>
-          <svg class="art-star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 0c0 22 8 30 30 30-22 0-30 8-30 30C30 38 22 30 0 30 22 30 30 22 30 0Z" fill="currentColor"/></svg>
-          <span class="art-bottom" aria-hidden="true">GROW AT YOUR OWN PACE.</span>
+        <figure class="portrait" id="portrait-container">
+          <div class="portrait-placeholder" id="portrait-placeholder"><span>照片</span><span class="optional-label">可选</span></div>
+          <img id="portrait-image" alt="个人照片" width="112" height="136" hidden>
         </figure>
+      </header>
+
+      <section class="introduction" id="about" aria-label="个人介绍" tabindex="-1">
+        <p data-field="intro">在这里写两三句话，介绍你的学习或工作背景，以及目前关注的问题。</p>
+        <div id="about-paragraphs"></div>
       </section>
 
-      <section class="about-section section" id="about" aria-labelledby="about-heading">
-        <div class="container about-grid">
-          <div class="section-heading">
-            <p class="eyebrow">A LITTLE INTRODUCTION</p>
-            <h2 id="about-heading">不止一个名字，<br>还有一些<span class="serif-accent">关于我。</span></h2>
-          </div>
-          <div class="about-copy">
-            <div id="about-paragraphs">
-              <p>这里是你的自我介绍。可以聊聊你的学习或工作背景，是什么让你对现在的方向产生兴趣，以及你希望继续探索什么。</p>
-              <p>也可以写一点生活里的自己：一本喜欢的书、一项坚持的爱好，或一个正在实现的小目标。不必面面俱到，真实就很好。</p>
-            </div>
-            <div class="interest-list" id="interests" aria-label="兴趣与方向"><span>你的专业方向</span><span>你的兴趣爱好</span><span>正在探索的事</span></div>
-          </div>
-        </div>
-        <div class="container facts-grid" id="facts">
-          <div class="fact"><span class="fact-label">目前的身份</span><p>填写你的职业或专业</p></div>
-          <div class="fact"><span class="fact-label">生活坐标</span><p>填写你所在的城市</p></div>
-          <div class="fact"><span class="fact-label">最近在做</span><p>填写正在投入的一件事</p></div>
+      <section class="content-section" id="interests-section" aria-labelledby="interests-heading">
+        <h2 id="interests-heading">研究兴趣</h2>
+        <p id="interests">研究方向一、研究方向二、研究方向三。</p>
+      </section>
+
+      <section class="content-section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">教育与经历</h2>
+        <div class="entry-list" id="experience-list">
+          <article class="entry"><div class="entry-heading"><h3>学校或机构名称</h3><p class="period">20XX — 至今</p></div><p class="entry-detail">学位 / 专业 / 职位</p></article>
+          <article class="entry"><div class="entry-heading"><h3>学校或机构名称</h3><p class="period">20XX — 20XX</p></div><p class="entry-detail">学位 / 专业 / 职位</p></article>
         </div>
       </section>
 
-      <section class="section container experience-section" id="experience" aria-labelledby="experience-heading">
-        <div class="section-heading">
-          <p class="eyebrow">THE JOURNEY SO FAR</p>
-          <h2 id="experience-heading">走过的路，<br>都算数<span class="accent-period">.</span></h2>
-          <p class="section-description">一些学习、工作与成长的片段。</p>
-        </div>
-        <div class="timeline" id="timeline">
-          <article class="timeline-entry"><p class="timeline-period">开始时间 — 现在</p><div><h3>你的学校 / 公司 / 团队</h3><p class="timeline-role">专业、学位或职位</p><p class="timeline-description">用两三句话介绍这段经历，以及你在其中完成的事、学到的东西。</p></div></article>
-          <article class="timeline-entry"><p class="timeline-period">开始时间 — 结束时间</p><div><h3>另一段值得记录的经历</h3><p class="timeline-role">你的角色</p><p class="timeline-description">可以是教育经历、实习、研究、志愿活动，或一段对你有意义的探索。</p></div></article>
+      <section class="content-section" id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">研究与项目</h2>
+        <div class="entry-list" id="project-list">
+          <article class="entry"><h3>论文或项目名称</h3><p class="entry-description">用一两句话说明研究的问题、你的工作或主要成果。</p></article>
+          <article class="entry"><h3>另一项研究或项目</h3><p class="entry-description">填写简短介绍，也可以附上论文、代码或项目链接。</p></article>
         </div>
       </section>
 
-      <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
-        <div class="container">
-          <div class="section-heading heading-row"><div><p class="eyebrow">THINGS I'VE MADE</p><h2 id="projects-heading">把想法，变成作品<span class="accent-period">.</span></h2></div><p class="section-description">每一次动手，都是一次新的探索。</p></div>
-          <div class="projects-grid" id="project-list">
-            <article class="project-card"><div class="project-art art-lilac" aria-hidden="true"><div class="mini-browser"><div class="mini-toolbar"><i></i><i></i><i></i></div><div class="mini-content"><span class="mini-heading">Hello,<br>my world.</span><div class="mini-shape"></div><span class="mini-line"></span><span class="mini-line short"></span></div></div><span class="art-word">MAKE IT HAPPEN.</span></div><div class="project-copy"><p class="project-category">项目展示</p><h3>你的项目名称</h3><p class="project-description">介绍项目解决了什么问题、你负责的部分，以及最终完成的成果。</p><div class="project-tags"><span>关键词</span><span>技术 / 工具</span></div></div></article>
-            <article class="project-card"><div class="project-art art-peach" aria-hidden="true"><div class="paper paper-back"></div><div class="paper paper-front"><span class="paper-symbol">✳</span><span class="paper-title">A new<br>perspective.</span><span class="paper-line"></span><span class="paper-line"></span></div><span class="art-word">STAY CURIOUS.</span></div><div class="project-copy"><p class="project-category">研究 / 写作</p><h3>你的研究或文章</h3><p class="project-description">介绍一个研究课题、一篇文章，或一次值得分享的深入思考。</p><div class="project-tags"><span>研究方向</span><span>文章主题</span></div></div></article>
-            <article class="project-card"><div class="project-art art-mint" aria-hidden="true"><div class="creative-orbit"></div><div class="creative-flower">✳</div><span class="creative-caption">just<br><em>create.</em></span><span class="art-word">MADE WITH CARE.</span></div><div class="project-copy"><p class="project-category">更多创作</p><h3>你的另一件作品</h3><p class="project-description">也可以放摄影、设计、开源贡献，或任何你愿意展示的个人创作。</p><div class="project-tags"><span>作品类型</span><span>兴趣方向</span></div></div></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section container" id="contact" aria-labelledby="contact-heading">
-        <div class="contact-panel">
-          <div><p class="eyebrow">LET'S CONNECT</p><h2 id="contact-heading">很高兴，<br>在这里遇见你<span class="contact-star" aria-hidden="true">✳</span></h2><p data-field="contactMessage">有共同的兴趣，或想聊聊新的想法？欢迎联系我。</p></div>
-          <div class="contact-details"><div class="contact-links" id="contact-links"><a class="contact-link" href="https://github.com/ada-sy1124" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="contact-value">@ada-sy1124</span></a></div><p class="contact-placeholder" id="contact-placeholder">邮箱及其他社交平台 · 等你补充</p><button class="copy-button" id="copy-contact" type="button" hidden>复制 GitHub 链接</button><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></div>
-        </div>
-      </section>
+      <footer class="site-footer"><p>© <span id="year">2026</span> <span data-field="name">你的名字</span></p></footer>
     </main>
-
-    <footer class="site-footer container"><p>© <span id="year">2026</span> <span data-field="name">你的名字</span></p><p data-field="footerNote">给想法一个地方，给生活一点留白。</p><a href="#home">回到顶部</a></footer>
-    <noscript><p class="noscript-note">当前展示的是基础模板。启用 JavaScript 后可查看更新的个人资料及使用主题切换功能。</p></noscript>
+    <noscript><p class="noscript-note">当前展示基础模板；启用 JavaScript 后可读取更新的个人资料。</p></noscript>
   </body>
 </html>

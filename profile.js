@@ -1,82 +1,53 @@
-// 在这里填写个人资料。保留引号和逗号；不需要的列表项可直接删除。
-// 也可以填写「个人资料模板.md」后交给我更新网站。
+// 填写个人资料，或把「个人资料模板.md」填好后交给我更新。
+// 列表可以增加、删减；不需要的栏目设为 []，就会自动隐藏。
 window.PERSONAL_SITE = {
   name: "你的名字",
-  brand: "我的个人主页",
   pageTitle: "我的个人主页",
-  description: "一个关于我、我的经历与作品的个人空间。",
-  role: "你的身份 / 研究方向 / 热爱之事",
-  intro: "在这里写下一段简短的自我介绍。让初次见面的人，认识你的方向、热爱，以及正在做的事。",
-  tagline: "保持好奇，慢慢生长。",
+  description: "个人简介、研究兴趣、教育经历与项目。",
+  role: "你的身份 · 学校或机构",
+  intro: "在这里写两三句话，介绍你的学习或工作背景，以及目前关注的问题。",
+  about: [], // 需要补充段落时填写，例如 ["第二段介绍。"]。
 
-  // 照片放入 assets 文件夹，再填写相对路径，例如 assets/portrait.jpg。
-  // 留空时展示花朵插画，不会显示损坏的图片。
+  // 图片放入 assets/ 后填写相对路径。留空或加载失败时显示简单占位框。
+  // 不需要照片区域时，把 showPortrait 改为 false。
+  showPortrait: true,
   portrait: "",
   portraitAlt: "我的照片",
 
-  about: [
-    "这里是你的自我介绍。可以聊聊你的学习或工作背景，是什么让你对现在的方向产生兴趣，以及你希望继续探索什么。",
-    "也可以写一点生活里的自己：一本喜欢的书、一项坚持的爱好，或一个正在实现的小目标。不必面面俱到，真实就很好。"
-  ],
-  interests: ["你的专业方向", "你的兴趣爱好", "正在探索的事"],
-  facts: [
-    { label: "目前的身份", value: "填写你的职业或专业" },
-    { label: "生活坐标", value: "填写你所在的城市" },
-    { label: "最近在做", value: "填写正在投入的一件事" }
-  ],
+  interests: ["研究方向一", "研究方向二", "研究方向三"],
   experience: [
     {
-      period: "开始时间 — 现在",
-      organization: "你的学校 / 公司 / 团队",
-      role: "专业、学位或职位",
-      description: "用两三句话介绍这段经历，以及你在其中完成的事、学到的东西。"
+      period: "20XX — 至今",
+      organization: "学校或机构名称",
+      role: "学位 / 专业 / 职位",
+      description: ""
     },
     {
-      period: "开始时间 — 结束时间",
-      organization: "另一段值得记录的经历",
-      role: "你的角色",
-      description: "可以是教育经历、实习、研究、志愿活动，或一段对你有意义的探索。"
+      period: "20XX — 20XX",
+      organization: "学校或机构名称",
+      role: "学位 / 专业 / 职位",
+      description: ""
     }
   ],
   projects: [
     {
-      category: "项目展示",
-      title: "你的项目名称",
-      description: "介绍项目解决了什么问题、你负责的部分，以及最终完成的成果。",
-      tags: ["关键词", "技术 / 工具"],
-      style: "lilac",
-      image: "",
-      imageAlt: "",
-      url: ""
+      title: "论文或项目名称",
+      metadata: "", // 可选：作者、发表时间或期刊 / 会议。
+      description: "用一两句话说明研究的问题、你的工作或主要成果。",
+      links: [] // 例如 [{ label: "论文", url: "https://example.com/paper" }]
     },
     {
-      category: "研究 / 写作",
-      title: "你的研究或文章",
-      description: "介绍一个研究课题、一篇文章，或一次值得分享的深入思考。",
-      tags: ["研究方向", "文章主题"],
-      style: "peach",
-      image: "",
-      imageAlt: "",
-      url: ""
-    },
-    {
-      category: "更多创作",
-      title: "你的另一件作品",
-      description: "也可以放摄影、设计、开源贡献，或任何你愿意展示的个人创作。",
-      tags: ["作品类型", "兴趣方向"],
-      style: "mint",
-      image: "",
-      imageAlt: "",
-      url: ""
+      title: "另一项研究或项目",
+      metadata: "",
+      description: "填写简短介绍，也可以附上论文、代码或项目链接。",
+      links: []
     }
   ],
-  contactMessage: "有共同的兴趣，或想聊聊新的想法？欢迎联系我。",
-  // 邮箱留空时不会显示邮箱链接，也不会编造联系方式。
+
+  // 填写邮箱后，顶部的「邮箱待填写」会自动替换为真实邮箱链接。
   email: "",
+  contactPlaceholder: "邮箱待填写", // 改为 "" 可隐藏此提示。
   socialLinks: [
-    { label: "GitHub", text: "@ada-sy1124", url: "https://github.com/ada-sy1124" },
-    // 可以追加：{ label: "个人博客", text: "我的文字", url: "https://你的域名" }
-  ],
-  contactPlaceholder: "邮箱及其他社交平台 · 等你补充",
-  footerNote: "给想法一个地方，给生活一点留白。"
+    { label: "GitHub", url: "https://github.com/ada-sy1124" }
+  ]
 };
